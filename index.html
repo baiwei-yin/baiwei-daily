@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>白薇生鲜日报 · 4月8日</title>
+  <style>
+    :root {
+      --green: #4a7c59;
+      --light-green: #f0f7f2;
+      --soft-green: #c8e6d2;
+      --orange: #d4724a;
+      --red: #c0392b;
+      --blue: #2980b9;
+      --text: #2a2a2a;
+      --text-soft: #888;
+      --text-mid: #555;
+      --bg: #fafaf8;
+      --border: #e4ede7;
+      --tag-bg: #e8f3ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 0 20px 80px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+
+    .header { padding: 48px 0 32px; }
+    .header-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+    .header h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .header-sub { font-size: 0.85rem; color: var(--text-soft); margin-bottom: 6px; }
+    .update-time { font-size: 0.75rem; color: #bbb; }
+
+    /* GMV 核心 */
+    .gmv-block {
+      background: var(--light-green);
+      border-radius: 12px;
+      padding: 20px 20px 18px;
+      margin-bottom: 8px;
+    }
+    .gmv-main {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+    .gmv-number { font-size: 2.2rem; font-weight: 800; color: var(--green); }
+    .gmv-unit { font-size: 0.85rem; color: var(--text-soft); }
+    .gmv-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 12px;
+      background: #d4edda;
+      color: var(--green);
+    }
+    .gmv-meta { font-size: 0.8rem; color: var(--text-soft); margin-bottom: 18px; }
+    .gmv-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .field-label { font-size: 0.72rem; color: var(--text-soft); margin-bottom: 2px; }
+    .field-value { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .field-change { font-size: 0.72rem; font-weight: 600; margin-top: 1px; }
+    .up { color: var(--red); }
+    .down { color: var(--blue); }
+
+    /* Section */
+    .section { padding: 32px 0; border-top: 1px solid var(--border); }
+    .section-icon { font-size: 1rem; margin-bottom: 2px; }
+    .section-title { font-size: 1rem; font-weight: 700; margin-bottom: 16px; }
+
+    /* TOP 商家 */
+    .merchant-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .merchant-row:last-child { border-bottom: none; }
+    .rank {
+      width: 22px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .rank.top { color: var(--green); }
+    .merchant-name { flex: 1; font-weight: 500; }
+    .merchant-gmv { font-weight: 700; color: var(--text); width: 54px; text-align: right; }
+    .merchant-change { font-size: 0.78rem; font-weight: 600; width: 58px; text-align: right; }
+
+    /* 预警 & 暴涨 */
+    .alert-item, .surge-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .alert-item:last-child, .surge-item:last-child { border-bottom: none; }
+    .alert-name, .surge-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .alert-meta, .surge-meta {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .alert-reason { font-size: 0.78rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* 流量表格 */
+    .flow-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .flow-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .flow-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .flow-table tr:last-child td { border-bottom: none; }
+    .field-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 10px;
+      background: var(--tag-bg);
+      color: var(--green);
+      margin-right: 4px;
+    }
+
+    .footer {
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: #bbb;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-tag">白薇 · 生鲜类目 AM · 日报看板</div>
+    <h1>4月8日（周三）</h1>
+    <div class="header-sub">小红书交易部 · 生鲜类目 · 商家经营日报</div>
+    <div class="update-time">更新时间：10:30 · 填报人：白薇</div>
+  </div>
+
+  <!-- GMV 核心 -->
+  <div class="gmv-block">
+    <div class="gmv-main">
+      <span class="gmv-number">86.75</span>
+      <span class="gmv-unit">万元</span>
+      <span class="gmv-badge">+3.7% 环比</span>
+    </div>
+    <div class="gmv-meta">当日 GMV · 达成率 50.5%（目标 171.8 万）· 订单 21,496 单 · 动销 141 家</div>
+    <div class="gmv-fields">
+      <div>
+        <div class="field-label">📝 商笔 GMV</div>
+        <div class="field-value">24.31万</div>
+        <div class="field-change up">+7.0%</div>
+      </div>
+      <div>
+        <div class="field-label">🎬 店播 GMV</div>
+        <div class="field-value">30.82万</div>
+        <div class="field-change up">+12.8%</div>
+      </div>
+      <div>
+        <div class="field-label">⭐ K播 GMV</div>
+        <div class="field-value">5.51万</div>
+        <div class="field-change down">-16.6%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP 商家 -->
+  <div class="section">
+    <div class="section-icon">🏆</div>
+    <div class="section-title">TOP 商家（GMV > 1万，共25家）</div>
+
+    <div class="merchant-row"><span class="rank top">1</span><span class="merchant-name">海边原著</span><span class="merchant-gmv">10.00万</span><span class="merchant-change up">+9.1%</span></div>
+    <div class="merchant-row"><span class="rank top">2</span><span class="merchant-name">柚子脑🍊</span><span class="merchant-gmv">5.42万</span><span class="merchant-change up">+10.7%</span></div>
+    <div class="merchant-row"><span class="rank top">3</span><span class="merchant-name">果仓生鲜</span><span class="merchant-gmv">3.71万</span><span class="merchant-change up">+21.7%</span></div>
+    <div class="merchant-row"><span class="rank">4</span><span class="merchant-name">果壹优选</span><span class="merchant-gmv">3.60万</span><span class="merchant-change up">+9.8%</span></div>
+    <div class="merchant-row"><span class="rank">5</span><span class="merchant-name">阿花家旗舰店</span><span class="merchant-gmv">3.37万</span><span class="merchant-change down">-4.9%</span></div>
+    <div class="merchant-row"><span class="rank">6</span><span class="merchant-name">侯玥儿儿儿～</span><span class="merchant-gmv">3.00万</span><span class="merchant-change up">+37.9%</span></div>
+    <div class="merchant-row"><span class="rank">7</span><span class="merchant-name">小波的vlog</span><span class="merchant-gmv">2.97万</span><span class="merchant-change up">+739.1%</span></div>
+    <div class="merchant-row"><span class="rank">8</span><span class="merchant-name">MAD MEAT疯肉商店</span><span class="merchant-gmv">2.80万</span><span class="merchant-change up">+64.2%</span></div>
+    <div class="merchant-row"><span class="rank">9</span><span class="merchant-name">薯壹生鲜</span><span class="merchant-gmv">2.75万</span><span class="merchant-change up">+16.6%</span></div>
+    <div class="merchant-row"><span class="rank">10</span><span class="merchant-name">海边东子</span><span class="merchant-gmv">2.40万</span><span class="merchant-change down">-14.7%</span></div>
+  </div>
+
+  <!-- 掉量预警 -->
+  <div class="section">
+    <div class="section-icon">⚠️</div>
+    <div class="section-title">掉量预警（共5家）</div>
+
+    <div class="alert-item">
+      <div class="alert-name">大黄鲜森旗舰店</div>
+      <div class="alert-meta">0.33万 ← 1.56万 <span class="down">-79.1%</span> · K播</div>
+      <div class="alert-reason">K播断崖式下滑（1.54→0.00万），昨日达人带货高基数，今日无K播产出，需确认达人合作是否结束</div>
+    </div>
+    <div class="alert-item">
+      <div class="alert-name">船说船其食品</div>
+      <div class="alert-meta">1.22万 ← 2.63万 <span class="down">-53.6%</span> · K播</div>
+      <div class="alert-reason">K播主力场域大幅回落（2.38→1.05万），连续高基数承压，跟进达人合作持续性</div>
+    </div>
+    <div class="alert-item">
+      <div class="alert-name">富贵大牛排</div>
+      <div class="alert-meta">0.54万 ← 1.13万 <span class="down">-52.4%</span> · 店播</div>
+      <div class="alert-reason">店播GMV从0.95万降至0.40万，需排查开播计划是否调整</div>
+    </div>
+    <div class="alert-item">
+      <div class="alert-name">大学生在乡创业</div>
+      <div class="alert-meta">1.34万 ← 2.32万 <span class="down">-42.5%</span> · 商笔/店播</div>
+      <div class="alert-reason">多场域同步回落，店播从1.54万降至0.74万，需跟进运营节奏</div>
+    </div>
+    <div class="alert-item">
+      <div class="alert-name">一号农场旗舰店</div>
+      <div class="alert-meta">1.91万 ← 2.50万 <span class="down">-23.5%</span> · 商笔/店播</div>
+      <div class="alert-reason">店播从1.56万降至1.21万，整体小幅回落，关注开播效率与笔记内容持续性</div>
+    </div>
+  </div>
+
+  <!-- 暴涨关注 -->
+  <div class="section">
+    <div class="section-icon">🚀</div>
+    <div class="section-title">暴涨需关注（共5家）</div>
+
+    <div class="surge-item">
+      <div class="surge-name">小波的vlog</div>
+      <div class="surge-meta">2.97万 ← 0.35万 <span class="up">+739.1%</span> · 店播爆量</div>
+      <div class="alert-reason">店播从极低基数大幅提升，关注是否启动新直播计划，跟进开播稳定性</div>
+    </div>
+    <div class="surge-item">
+      <div class="surge-name">小龙女湖北稻田虾</div>
+      <div class="surge-meta">0.58万 ← 0.27万 <span class="up">+117.4%</span> · 店播</div>
+      <div class="alert-reason">店播驱动，低基数翻倍增长，关注开播节奏持续性</div>
+    </div>
+    <div class="surge-item">
+      <div class="surge-name">MAD MEAT疯肉商店</div>
+      <div class="surge-meta">2.80万 ← 1.71万 <span class="up">+64.2%</span> · 店播+K播</div>
+      <div class="alert-reason">店播+K播双场域放量，多渠道共振，关注持续性</div>
+    </div>
+    <div class="surge-item">
+      <div class="surge-name">芭乐先生A生鲜</div>
+      <div class="surge-meta">0.64万 ← 0.40万 <span class="up">+61.8%</span> · K播</div>
+      <div class="alert-reason">K播驱动，达人带货带动，关注合作稳定性</div>
+    </div>
+    <div class="surge-item">
+      <div class="surge-name">侯玥儿儿儿～</div>
+      <div class="surge-meta">3.00万 ← 2.17万 <span class="up">+37.9%</span> · 商笔</div>
+      <div class="alert-reason">商笔持续放量（1.29→1.66万），笔记流量持续提升，关注内容可持续性</div>
+    </div>
+  </div>
+
+  <!-- 流量与转化 -->
+  <div class="section">
+    <div class="section-icon">📊</div>
+    <div class="section-title">流量与转化</div>
+    <table class="flow-table">
+      <tr>
+        <th width="80">场域</th>
+        <th>指标</th>
+        <th width="100">今日（4/8）</th>
+        <th width="70">环比</th>
+      </tr>
+      <tr>
+        <td><span class="field-tag">商笔</span></td>
+        <td>新发商笔数</td>
+        <td>862 篇</td>
+        <td class="down">-1.4%</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>商笔 GMV</td>
+        <td>24.31 万</td>
+        <td class="up">+7.0%</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">店播</span></td>
+        <td>开播场次</td>
+        <td>40 场</td>
+        <td class="down">-2.4%</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>开播时长</td>
+        <td>397.3 小时</td>
+        <td class="down">-33.6%</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>店播 GMV</td>
+        <td>30.82 万</td>
+        <td class="up">+12.8%</td>
+      </tr>
+      <tr>
+        <td><span class="field-tag">K播</span></td>
+        <td>K播 GMV</td>
+        <td>5.51 万</td>
+        <td class="down">-16.6%</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="footer">由团子 🦊 生成 · 数据来源：白薇生鲜类目商家经营日报</div>
+
+</div>
+</body>
+</html>
